@@ -1,0 +1,54 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Sample Page</title>
+
+    <script src="./ublocksu.js"></script>
+        
+</head>
+<body>
+    <script>
+        const data = {
+            showContent: true,
+            projects: [{
+                name: "Project A",
+                tasks: ["Task A1", "Task A2"]
+            },
+            {
+                name: "Project B",
+                tasks: ["Task B1", "Task B2", "Task B3"]
+            },
+            {
+                name: "Project C",
+                tasks: []
+            }]
+        };
+    </script>
+    <h1>Projects</h1>
+    <div if="data.showContent" for="project in data.projects" withIndex="pid">
+        <h2>{{pid}}: {{project.name}}</h2>
+
+        <div if="project.tasks.length > 1">
+            <h3>Tasks:</h3>
+
+            <ul for="task in project.tasks" withIndex="tid">
+                <li>{{tid}}: {{task}} <span if="tid == 1 && pid == 1"> (Second task of Project B)</span></li>
+            </ul>
+        </div>
+        <div if="project.tasks.length === 0">
+            </h3>No tasks available.</h3>
+        </div>
+    </div>
+
+    <div for="user from 'http://localhost:8000/data.json'" withIndex="uid" withSort="user.age">
+        <h3>User {{uid}}: {{user.name}}, Age: {{user.age}}</h3>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            //resolveAllBlocks();
+            resolveTree(document.body);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Sample Page</title>
+
+    <script src="./ublocks.js"></script>
+    <script src="./data.js"></script>
+    <script src="../usearchfield/usearch.js"></script>
+        
+</head>
+<body>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;  
+        }
+        th, td {
+            padding: 10px;
+        }
+    </style>
+
+    <!-- Variables -->
+    <h1>Welcome {{name}}</h1>
+    
+    <!-- Conditional Rendering -->
+    <p class="item-if" if="start < 10">Start is less than 10: <ub class="item-loop-ub">start</ub>.</p>
+    <p class="item-if" if="start == 10">Start is 10: <ub class="item-loop-ub">start</ub>.</p>
+    <p class="item-if" if="start > 10">Start is greater than 10: <ub class="item-loop-ub">start</ub>.</p>
+
+    <!-- Ternary operator -->
+    <p>End is <ub class="item-loop-ub"> (start + jump) == 10 ? 'equal' : (start + jump) < 10 ? 'less' : 'greater' </ub> Than 10: <ub class="item-loop-ub"> (start + jump) </ub></p>
+    <!-- Loop Rendering -->
+    <p id="item-loop" for="var x = start; x < (start + jump); x++">Item {{x + 1}} out of {{time}}<br /></p>
+    
+    <!-- onClick / Dynamically updating Elements -->
+    <button onclick="prev();">prev</button> <ub id="item-loop-count">`${(start / jump) + 1} out of ${time / jump}` </ub> <button onclick="next();">next</button>
+
+    <!-- Data From JSON Object -->
+     <div class=""><input type="text" id="usearchfield" placeholder="search"></div>
+    <table id="item-loop" for="var i = 0; i < data.length; i++">
+        <tr>
+            <td>Item {{data[i].id}}</td>
+            <td><a href="/student/{{data[i].id}}" class="student-name-class">{{data[i].name}}</a></td>
+            <td>{{data[i].age}}</td>
+        </tr>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            bindsearchfield("usearchfield", "student-name-class");
+        });
+
+        // console.log("HERE: ", eval("1 > 2 ? 'a' : 'b'"));
+
+        function prev(){
+            start = start - jump;
+            if(start < 0){
+                start = 0;
+            }
+            rerunIfWithClass("item-if");
+            rerunForWithId("item-loop");
+            rerunUBWithId("item-loop-count");
+            rerunUBWithClass("item-loop-ub");
+        }
+
+        function next(){
+            start = start + jump;
+            if((start + jump) > time){
+                start = time - 3;
+            }
+            rerunIfWithClass("item-if");
+            rerunForWithId("item-loop");
+            rerunUBWithId("item-loop-count");
+            rerunUBWithClass("item-loop-ub");
+        }
+    </script>
+</body>
+</html>

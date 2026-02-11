@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBlocks Library - Feature Showcase</title>
+    
+    <!-- UBlocks Dependencies -->
+    <script src="./ublocks.js"></script>
+    <script src="./data.js"></script>
+    <script src="../usearchfield/usearch.js"></script>
+    
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+        }
+        
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        .section {
+            background: var(--card-background);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .section-icon {
+            width: 2rem;
+            height: 2rem;
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .section-description {
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Demo Content Styles */
+        .demo-content {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .demo-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .demo-item.conditional {
+            border-left-color: var(--success-color);
+        }
+        
+        .demo-item.variable {
+            border-left-color: var(--warning-color);
+        }
+        
+        .demo-item.interactive {
+            border-left-color: var(--error-color);
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+        
+        /* Controls Group */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--card-background);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            margin: 1rem 0;
+        }
+        
+        /* Input Styles */
+        .input {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+        }
+        
+        /* Table Styles */
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-background);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .modern-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .modern-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modern-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .modern-table a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .modern-table a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: #dcfce7;
+            color: var(--success-color);
+        }
+        
+        .status-inactive {
+            background-color: #fef2f2;
+            color: var(--error-color);
+        }
+        
+        /* Code Display */
+        .code-display {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 0.5rem 0;
+        }
+        
+        /* Pagination Styles */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .page-info {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        /* Grid Layout for Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+        }
+        
+        /* Animation for dynamic content */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <h1>🚀 UBlocks Library Showcase</h1>
+        <p>Demonstration of dynamic templating, conditional rendering, and interactive features</p>
+        <div style="margin-top: 1rem;">
+            <h2>Welcome {{name}}!</h2>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Variable Interpolation Section -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🔧</div>
+                <div>
+                    <div class="section-title">Variable Interpolation</div>
+                    <div class="section-description">Dynamic content using double-brace syntax {{variable}}</div>
+                </div>
+            </div>
+            
+            <div class="demo-content">
+                <div class="demo-item variable">
+                    <h3>User Information</h3>
+                    <p><strong>Name:</strong> {{name}}</p>
+                    <p><strong>Current Time:</strong> {{new Date().toLocaleString()}}</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Conditional Rendering Section -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <div>
+                    <div class="section-title">Conditional Rendering</div>
+                    <div class="section-description">Show/hide elements based on conditions using if="" attributes</div>
+                </div>
+            </div>
+            
+            <div class="demo-content">
+                <div class="demo-item conditional">
+                    <h3>Conditional Rendering using "if"</h3>
+                    
+                    <script>
+                        var batteryFull = true; // Example variable for battery status
+                        var batteryLevel = 85; // Example variable for battery level
+                    </script>
+
+                    <ub class="battery-status"> "Status: " + batteryFull</ub>
+                    <div class="battery-status" if="!batteryFull">🪫 Battery Empty <ub class="battery-status">batteryFull</ub> </div>
+                    <div class="battery-status" if="batteryFull">🔋 Battery Full <ub class="battery-status">batteryFull</ub> </div>
+
+                    <button onClick="batteryFull = !batteryFull; rerunIfWithClass('battery-status');rerunUBWithClass('battery-status')">🔌</button>
+
+                    <!--
+                    <div class="status-indicator status-inactive" if="start < 10">
+                        ⚪ Start is less than 10: <ub class="item-loop-ub">start</ub> 
+                    </div>
+                    
+                    <div class="status-indicator status-active" if="start == 10">
+                        ✅ Start equals 10: <ub class="item-loop-ub">start</ub>
+                    </div>
+                    
+                    <div class="status-indicator status-active" if="start > 10">
+                        🔥 Start is greater than 10: <ub class="item-loop-ub">start</ub>
+                    </div>
+                    -->
+                </div>
+                
+                <div class="demo-item conditional">
+                    <h3>Ternary Operator Example</h3>
+                    <p>End value comparison: 
+                        <span class="status-indicator">
+                            <ub class="item-loop-ub">(start + jump) == 10 ? 'Equal to' : (start + jump) < 10 ? 'Less than' : 'Greater than'</ub> 10
+                        </span>
+                    </p>
+                    <p><strong>Calculated End Value:</strong> <ub class="item-loop-ub">(start + jump)</ub></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Loop Rendering Section -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🔄</div>
+                <div>
+                    <div class="section-title">Loop Rendering</div>
+                    <div class="section-description">Generate repeated content using for="" attributes</div>
+                </div>
+            </div>
+            
+            <div class="demo-content">
+                <div class="demo-item">
+                    <h3>Dynamic Item List</h3>
+                    <div class="code-display">
+                        <div id="item-loop" for="var x = start; x < (start + jump); x++">
+                            📋 Item {{x + 1}} out of {{time}}<br/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Interactive Controls Section -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🎮</div>
+                <div>
+                    <div class="section-title">Interactive Controls</div>
+                    <div class="section-description">Dynamic updates and pagination controls</div>
+                </div>
+            </div>
+            
+            <div class="demo-content">
+                <div class="demo-item interactive">
+                    <h3>Pagination Controls</h3>
+                    <div class="pagination">
+                        <button class="btn btn-secondary" onclick="prev();">← Previous</button>
+                        <div class="page-info">
+                            <span>Page </span>
+                            <ub id="item-loop-count">`${Math.floor(start / jump) + 1} of ${Math.ceil(time / jump)}`</ub>
+                        </div>
+                        <button class="btn btn-primary" onclick="next();">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Data Table Section -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <div>
+                    <div class="section-title">Dynamic Data Table</div>
+                    <div class="section-description">Search and display data from JSON objects</div>
+                </div>
+            </div>
+            
+            <div class="demo-content">
+                <div class="controls">
+                    <input type="text" id="usearchfield" class="input" placeholder="🔍 Search students..." style="flex: 1;">
+                </div>
+                
+                <table class="modern-table" >
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Age</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table" for="var i = 0; i < filteredData.length; i++">
+                        <tr>
+                            <td><strong>#{{filteredData[i].id}}</strong></td>
+                            <td>
+                                <a href="/student/{{filteredData[i].id}}" class="student-name-class" searchText="{{filteredData[i].name}}">
+                                    {{filteredData[i].name}}
+                                </a>
+                            </td>
+                            <td>{{filteredData[i].age}} years</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Features Overview -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">⭐</div>
+                <div>
+                    <div class="section-title">UBlocks Features Overview</div>
+                    <div class="section-description">Summary of all capabilities demonstrated above</div>
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="demo-item">
+                    <h4>🔧 Variable Interpolation</h4>
+                    <p>Use <code>{{variable}}</code> syntax to display dynamic content anywhere in your HTML.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <h4>🎯 Conditional Rendering</h4>
+                    <p>Show/hide elements with <code>if="condition"</code> attributes that evaluate JavaScript expressions.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <h4>🔄 Loop Rendering</h4>
+                    <p>Generate repeated content using <code>for="loop condition"</code> attributes.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <h4>⚡ Dynamic Updates</h4>
+                    <p>Content automatically updates when variables change, with selective re-rendering for performance.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <h4>🎮 Interactive Controls</h4>
+                    <p>Build dynamic interfaces with buttons and controls that modify data in real-time.</p>
+                </div>
+                
+                <div class="demo-item">
+                    <h4>📊 Data Integration</h4>
+                    <p>Seamlessly work with JSON data and external APIs for dynamic content generation.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- JavaScript Logic -->
+    <script>
+        // Declare filteredData globally so UBlocks can access it
+        var filteredData = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure filteredData is initialized
+            if (typeof data !== 'undefined') {
+                filteredData = data;
+            }
+
+            // Initialize search functionality
+            bindsearchfield("usearchfield", data.map(mp => mp.name.toLowerCase()) ,"student-name-class", (dt)=>{
+                filteredData = data.filter(item => dt.includes(item.name.toLowerCase()));
+                
+                rerunForWithId("data-table");
+            });
+
+
+            resolveAllBlocks();
+
+            // console.log("X: ", x);
+            
+            // Add smooth transitions to dynamic content
+            // const observer = new MutationObserver(function(mutations) {
+            //     mutations.forEach(function(mutation) {
+            //         if (mutation.type === 'childList') {
+            //             mutation.addedNodes.forEach(function(node) {
+            //                 if (node.nodeType === Node.ELEMENT_NODE) {
+            //                     node.classList.add('fade-in');
+            //                 }
+            //             });
+            //         }
+            //     });
+            // });
+            
+            // observer.observe(document.body, {
+            //     childList: true,
+            //     subtree: true
+            // });
+        });
+        
+        // Navigation functions for pagination
+        function prev() {
+            start = start - jump;
+            if (start < 0) {
+                start = 0;
+            }
+            updateUI();
+        }
+        
+        function next() {
+            start = start + jump;
+            if ((start + jump) > time) {
+                start = Math.max(0, time - jump);
+            }
+            updateUI();
+        }
+        
+        // Centralized UI update function
+        function updateUI() {
+            // Update conditional elements
+            rerunIfWithClass("item-if");
+            
+            // Update loop-rendered content
+            rerunForWithId("item-loop");
+            rerunForWithId("data-table");
+            
+            // Update computed values
+            rerunUBWithId("item-loop-count");
+            rerunUBWithClass("item-loop-ub");
+
+            rerunIfWithClass('status-indicator');
+        }
+        
+        // Debug output
+        // console.log("UBlocks Template loaded successfully!");
+        // console.log("Ternary evaluation example:", eval("1 > 2 ? 'a' : 'b'"));
+    </script>
+</body>
+</html>
